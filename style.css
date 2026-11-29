@@ -69,7 +69,7 @@ body {
     margin-top: 0;
 }
 
-#location-list {
+#locations-list {
     list-style: none;
     padding: 0;
 }
@@ -121,14 +121,13 @@ body {
     border: 2px solid white;
     border-radius: 50%;
 
-    ;
     color: white;
 
     font-weight: bold;
     cursor: pointer;
     z-index: 5;
 
-    transform: Translate (-50%, -50%);
+    transform: Translate(-50%, -50%);
 }
 
 /*specific coordinates for the map markers */
@@ -211,7 +210,7 @@ body {
 
 
 .map-marker:hover {
-    transform: scale(1.15);
+    transform: translate(-50%, -50%) scale(1.15);
 }
 
 /*for the google copyright attribution marker*/
@@ -234,7 +233,7 @@ body {
 
 /* Location list buttons */
 
-#location-list li {
+#locations-list li {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -504,40 +503,72 @@ left: -15px;
     }
 
     /*adjusting map for different screens*/
-    .map-container,
-    .map-placeholder {
-        min-height: 400px;
+   @media (max-width: 850px) {
+    .map-section {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 10px;
     }
 
+    .map-container {
+        width: 800px;
+        max-width: none;
+    }
+
+    .information-popup {
+        position: fixed;
+        top: auto;
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+        width: auto;
+        max-width: none;
+        max-height: 65vh;
+    }
+}
+
     /*adjusting timeline for different screens*/
-    .timeline{
-        margin: 50px auto;
+    .timeline {
+    max-width: 1200px; /* fixed: was missing "px" */
+}
+
+@media (max-width: 768px) {
+    .timeline-section {
+        padding: 20px 10px;
     }
-    .timeline::after{
-        left:31px;
+
+    .timeline {
+        margin: 40px auto;
     }
-    .container{
-        width:100px;
-        padding-left:80px;
-        padding-right:25px;
+
+    .timeline::after {
+        left: 20px;
+        margin-left: 0;
     }
-    .text-box{
-        font-size:13px;
+
+    .container {
+        width: 100%;
+        padding: 10px 10px 10px 40px;
     }
-    .text-box small{
-        margin-bottom: 10px;
+
+    .left-container,
+    .right-container {
+        left: 0;
     }
-    .right-container{
-        left:0;
+
+    .left-container-arrow,
+    .right-container-arrow {
+        left: -15px;
+        right: auto;
+        border-left: 0;
+        border-right: 15px solid var(--university-blue);
     }
-    .left-container{
-        right:0;
+
+    .text-box {
+        font-size: 14px;
+        padding: 15px 18px;
     }
-    .left-container-arrow, .right-container-arrow{
-        border-right:15px solid white;
-        border: left 0;
-        left:-15px;
-    }
+}
 }
 /*the about us page*/
 .Apropos-page {
@@ -598,3 +629,82 @@ left: -15px;
     line-height: 1.8;
     margin-top: 10px;
 }
+
+/* ------------------------------------
+   TEXT ALIGNMENT: justified like a Word paper
+------------------------------------ */
+
+/* Popup (map capsules) */
+.information-popup h2,
+.information-popup h3,
+.location-detail p,
+.location-description p,
+.location-sources p {
+    text-align: justify;
+    hyphens: auto; /* relies on lang="fr" in your <html> tag */
+}
+
+/* Timeline capsules */
+.text-box h2,
+.text-box small {
+    display: block;
+    text-align: justify;
+}
+
+.text-box {
+    hyphens: auto;
+}
+
+/* ------------------------------------
+   POPUP: fixed close button, images, text flow
+------------------------------------ */
+
+/* Outer shell no longer scrolls; the inner .popup-content does */
+.information-popup {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Without this, display:flex would override the hidden attribute */
+.information-popup[hidden] {
+    display: none;
+}
+
+.popup-content {
+    flex: 1;
+    min-height: 0;
+    padding: 25px;
+    overflow-y: auto;
+}
+
+/* Close button stays in the corner while the text scrolls underneath */
+.close-information {
+    top: 8px;
+    right: 18px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    line-height: 1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Lets the hidden attribute work on the image */
+.information-image[hidden] {
+    display: none;
+}
+
+/* Keep paragraph breaks, but collapse stray spaces */
+#information-description,
+#information-sources {
+    white-space: pre-line;
+}
+
+/* Stops long URLs from overflowing the capsule */
+#information-sources {
+    overflow-wrap: anywhere;
+}
+
