@@ -141,7 +141,7 @@ body {
 /*polytechnique*/
 .map-marker[data-location="location-b"] {
     top: 36%;
-    left: 38%;
+    left: 40%;
     background-color: var(--university-blue)
 }
 
@@ -154,8 +154,8 @@ body {
 
 /*Lionel-Groulx*/
 .map-marker[data-location="location-d"] {
-    top: 67%;
-    left: 81%;
+    top: 75%;
+    left: 83%;
     background-color: var(--university-blue)
 }
 
@@ -169,14 +169,14 @@ body {
 /*Place Public*/
 .map-marker[data-location="location-f"] {
     top: 57%;
-    left: 80%;
+    left: 85%;
     background-color: var(--association-green)
 }
 
 /*Sous-Terrain*/
 .map-marker[data-location="location-g"] {
     top: 59%;
-    left: 68%;
+    left: 70%;
     background-color: var(--university-blue)
 }
 
@@ -189,8 +189,8 @@ body {
 
 /*Attaque Anti-feministe de polytechnique*/
 .map-marker[data-location="location-i"] {
-    top: 35%;
-    left: 45%;
+    top: 40%;
+    left: 50%;
     background-color: var(--orange-red)
 }
 
@@ -714,4 +714,19 @@ left: -15px;
     max-height: 350px;
     object-fit: contain;
     margin: 0 auto 20px;
+}
+
+/* Image credit underneath the capsule photograph */
+#image-credit {
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.4;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* Hide the credit when there is no image credit */
+#image-credit[hidden] {
+    display: none;
 }

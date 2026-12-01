@@ -92,7 +92,8 @@ const locations = [
             "EXP. s. d. « Tunnel piétonnier du campus de la Montagne de l’Université de Montréal ». Consulté le 23 novembre 2026. https://www.exp.com/fr/experience/tunnel-pietonnier-du-campus-de-la-montagne-de-luniversite-de-montreal/.",
             "Poitras, Daniel, et Micheline Cambron. 2023. L’Université de Montréal: une histoire urbaine et internationale. Les Presses de l’Université de Montréal.",
             "Valois, Nicole. 2013. « L’architecture de paysage moderne du campus de l’Université de Montréal ». Cahiers de géographie du Québec 56 (158): 343‑72. https://doi.org/10.7202/1014550ar"
-        ]
+        ], 
+       imageCredit: "Photographie : Université de Montréal, <<Construire sur la montagne>>, consulté le 15 novembre 2026, https://espaces.umontreal.ca/exposition/roger-gaudry/."
     },
     {
         id: "location-h",
@@ -104,20 +105,23 @@ const locations = [
         sources: [ "Sabourin, Gilles. 2020. Montréal et la bombe. Septentrion",
             "Walling, Jeremy, et Carl Bouchard. 2025. « Du campus au front : les universités québécoises et la Deuxième Guerre mondiale ». Bulletin d’histoire politique 32 (3): 49‑81. https://doi.org/10.7202/1121815ar.",
             "Walling, Jeremy John. 2023. « « Nous ne parlerons pas de la guerre » : la participation oubliée de l’Université de Montréal à la Seconde Guerre mondiale ». Cahiers d’histoire 38 (2): 73‑99. https://doi.org/10.7202/1099405ar."
-        ]
+        ],
+        imageCredit: "Source : Bibliothèque et Archives nationale du Québec (BAnQ), Le Quartier Latin, 15 mars 1940, p.6 ."
     },
     {
         id: "location-i",
         name: "Attaque antiféministe de Polytechnique",
         year: "6 Décembre 1989",
         showInList: false,  //item is events not location
+        image:"images/Plaquememoire.jpg",
         descriptionFile: "locations/AttackAntiFeministe.txt",
         sources: [
             "Gagnon, Robert. Histoire de l’École polytechnique, 1873-1990 : la montée des ingénieurs francophones.Boréal, 1991.",
             "LaChapelle, Judith. « Récit d'une tragédie » La Presse, 6 décembre 2019. Polytechnique | Le récit d'une tragédie | La Presse. ",
             "Polytechnique Montréal. « Souvenir et Recueillement », consulté le 15 novembre 2026. 6 décembre - Polytechnique Montréal.",
             "Wikipédia. «  Tuerie de l'École polytechnique de Montréal », consulté le 15 novembre 2026. Tuerie de l'École polytechnique de Montréal — Wikipédia. "
-        ]
+        ],
+        imageCredit: "Photographie : Nicholas Lefrançois, 2026"
     },
     {
         id: "location-j",
@@ -140,7 +144,8 @@ const locations = [
             "Poitras, Daniel, et Micheline Cambron. 2023. « Chapitre 32 ». In L’Université de Montréal: une histoire urbaine et internationale. Les Presses de l’Université de Montréal.",
             "Radio-Canada. 2012. « Rentrée mouvementée à l’UQAM et à l’UdeM ». Radio-Canada, août 27. https://ici.radio-canada.ca/article/info/575840/rentree-universitaire-quebec-greve-etudiants-session-hiver.",
             "Teisceira-Lessard, Philippe, et David Santerre. 2012. « Grève étudiante: blocus et opération «10 plaies d’Égypte» ». Justice et Faits Divers. La Presse, avril 5. https://www.lapresse.ca/actualites/justice-et-faits-divers/201204/05/01-4512747-greve-etudiante-blocus-et-operation-10-plaies-degypte.php"
-        ]
+        ],
+         imageCredit: "Photographie : Chicoutimi, 28 aout 2012 « GI SPVM Pavillon 3200 Jean Brillant.jpg », Wikimedia Commons, Licence : CC0 1.0.. https://commons.wikimedia.org/wiki/File:GI_SPVM_Pavillon_3200_Jean_Brillant.jpg."
     },
     
 ];
@@ -157,6 +162,7 @@ const closeInformationButton = document.getElementById("close-information");
 const informationYear = document.getElementById("information-year");
 const informationSources = document.getElementById("information-sources");
 const informationImage = document.getElementById("information-image");
+const imageCredit = document.getElementById("image-credit");
 
 // ------------------------------------
 // 3. Display a location's information
@@ -181,12 +187,24 @@ currentLocationID=location.id; // remember which capsule is open
     informationTitle.textContent = location.name;
 
     //show an image in the informational capsule if needed
-    if (location.image) {
+   // Show an image and its credit, if available
+if (location.image) {
     informationImage.src = location.image;
     informationImage.alt = location.name;
     informationImage.hidden = false;
+
+    if (location.imageCredit) {
+        imageCredit.textContent = location.imageCredit;
+        imageCredit.hidden = false;
+    } else {
+        imageCredit.textContent = "";
+        imageCredit.hidden = true;
+    }
+
 } else {
     informationImage.hidden = true;
+    imageCredit.textContent = "";
+    imageCredit.hidden = true;
 }
 
     // Display the foundation year, solution given by claude as i couldnt understand
