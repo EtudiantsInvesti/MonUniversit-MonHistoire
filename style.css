@@ -87,7 +87,7 @@ body {
     width: 100%;
     min-height: 0;
     height: auto;
-    overflow: hidden;
+    overflow: visible; /*was hidden, seeing if this changes iphone user experience*/
     background-color: #dce6d8;
     border: 1px solid #c5d0c0;
     border-radius: 8px;
