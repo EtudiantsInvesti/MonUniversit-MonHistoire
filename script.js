@@ -183,6 +183,10 @@ async function showLocation(location) {
 
 currentLocationID=location.id; // remember which capsule is open 
 
+// Reset popup scrolling whenever a new location is opened
+const popupContent = document.querySelector(".popup-content");
+popupContent.scrollTop = 0;
+
     // Display the pavilion title
     informationTitle.textContent = location.name;
 
