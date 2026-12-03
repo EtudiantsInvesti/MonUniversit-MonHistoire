@@ -705,7 +705,7 @@ left: -15px;
     overflow-y: auto;
 
     /*fix for safari users*/
-    -webkit-overflow-scrolling: touch;
+   /* -webkit-overflow-scrolling: touch;*/
     overscroll-behavior-y:contain;
     touch-action: pan-y;
 }
