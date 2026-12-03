@@ -294,7 +294,7 @@ body {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 
     /* Place above the map */
-    z-index: 10;
+    z-index: 1000;
 }
 
 /* Popup title */
