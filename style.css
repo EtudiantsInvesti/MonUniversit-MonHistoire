@@ -677,6 +677,10 @@ left: -15px;
     min-height: 0;
     padding: 25px;
     overflow-y: auto;
+
+    /*fix for safari users*/
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y:contain;
 }
 
 /* Close button stays in the corner while the text scrolls underneath */
