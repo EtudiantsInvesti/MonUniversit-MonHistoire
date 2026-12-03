@@ -489,22 +489,10 @@ left: -15px;
         border-left: none;
         border-top: 1px solid #dedede;
     }
-}
 
-@media (max-width: 500px) {
-    /*adjusting main section for different screens*/
-    .main-navigation {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .site-header {
-        padding: 18px;
-    }
-
-    /*adjusting map for different screens*/
-   @media (max-width: 850px) {
-    .map-section {
+    /*this map-section, map-container and information-pop up was in the 500px section
+    testing its placement to see if it fixes issues on iphone*/
+     .map-section {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         padding: 10px;
@@ -526,6 +514,44 @@ left: -15px;
         max-height: 65vh;
     }
 }
+
+@media (max-width: 500px) {
+    /*adjusting main section for different screens*/
+    .main-navigation {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .site-header {
+        padding: 18px;
+    }
+
+    /*adjusting map for different screens
+    legacy code, lets see if it was causing problems on iphone beong nested in the 500px section
+    repasting in the 850px section*/ 
+  /* @media (max-width: 850px) {
+    .map-section {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 10px;
+    }
+
+    .map-container {
+        width: 800px;
+        max-width: none;
+    }
+
+    .information-popup {
+        position: fixed;
+        top: auto;
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+        width: auto;
+        max-width: none;
+        max-height: 65vh;
+    }
+}*/
 
     /*adjusting timeline for different screens*/
     .timeline {
@@ -681,6 +707,7 @@ left: -15px;
     /*fix for safari users*/
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y:contain;
+    touch-action: pan-y;
 }
 
 /* Close button stays in the corner while the text scrolls underneath */
